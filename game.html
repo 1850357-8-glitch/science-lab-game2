@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔬 小小科學家實驗室 - 完整三模式版</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --panel-color: #ffffff;
+            --border-color: #dee2e6;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --accent-color: #ff6b9d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --gold-color: #ffc107;
+            --blue-color: #4dabf7;
+            --purple-color: #9b59b6;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --panel-color: #16213e;
+            --border-color: #0f3460;
+            --text-primary: #e8e8e8;
+            --text-secondary: #a0a0a0;
+            --accent-color: #e94560;
+            --success-color: #00b894;
+            --danger-color: #d63031;
+            --gold-color: #fdcb6e;
+            --blue-color: #74b9ff;
+            --purple-color: #a29bfe;
+        }
+
+        [data-theme="pink"] {
+            --bg-color: #fff0f5;
+            --panel-color: #ffffff;
+            --border-color: #ffb6c1;
+            --text-primary: #4a4a4a;
+            --text-secondary: #888;
+            --accent-color: #ff69b4;
+            --success-color: #32cd32;
+            --danger-color: #ff6347;
+            --gold-color: #ffd700;
+            --blue-color: #87ceeb;
+            --purple-color: #dda0dd;
+        }
+
+        [data-theme="blue"] {
+            --bg-color: #e3f2fd;
+            --panel-color: #ffffff;
+            --border-color: #90caf9;
+            --text-primary: #1565c0;
+            --text-secondary: #64b5f6;
+            --accent-color: #2196f3;
+            --success-color: #4caf50;
+            --danger-color: #f44336;
+            --gold-color: #ff9800;
+            --blue-color: #1976d2;
+            --purple-color: #7e57c2;
+        }
+
+        [data-theme="green"] {
+            --bg-color: #e8f5e9;
+            --panel-color: #ffffff;
+            --border-color: #a5d6a7;
+            --text-primary: #2e7d32;
+            --text-secondary: #81c784;
+            --accent-color: #4caf50;
+            --success-color: #66bb6a;
+            --danger-color: #ef5350;
+            --gold-color: #ffa726;
+            --blue-color: #42a5f5;
+            --purple-color: #ab47bc;
+        }
+
+        [data-theme="purple"] {
+            --bg-color: #f3e5f5;
+            --panel-color: #ffffff;
+            --border-color: #ce93d8;
+            --text-primary: #6a1b9a;
+            --text-secondary: #ab47bc;
+            --accent-color: #9c27b0;
+            --success-color: #66bb6a;
+            --danger-color: #ef5350;
+            --gold-color: #ffa726;
+            --blue-color: #42a5f5;
+            --purple-color: #7b1fa2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.5s;
+        }
+
+        #header {
+            height: 80px;
+            background: var(--panel-color);
+            border-bottom: 3px solid var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .logo { 
+            font-weight: bold; 
+            font-size: 24px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            background: linear-gradient(45deg, var(--accent-color), var(--blue-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-center { display: flex; gap: 10px; align-items: center; }
+
+        .mode-toggle {
+            background: #f0f0f0;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 4px;
+            display: flex;
+        }
+        .mode-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            cursor: pointer;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .mode-btn.active { 
+            background: var(--accent-color); 
+            color: white;
+            box-shadow: 0 2px 10px rgba(233, 69, 96, 0.4);
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, var(--accent-color), #ff85a2);
+            border: 2px solid #fff;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.5);
+        }
+        .nav-btn:hover { transform: scale(1.08); }
+        .nav-btn.secondary { background: linear-gradient(45deg, var(--blue-color), #74b9ff); }
+        .nav-btn.purple { background: linear-gradient(45deg, var(--purple-color), #a29bfe); }
+
+        .stats-bar { display: flex; gap: 12px; }
+        .stat-item { 
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            padding: 8px 15px; 
+            border-radius: 20px; 
+            border: 2px solid var(--border-color);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .coin { color: #f39c12; }
+        .energy { color: var(--blue-color); }
+        .level { color: var(--purple-color); }
+
+        #main-area { display: flex; flex: 1; overflow: hidden; }
+
+        #sidebar {
+            width: 340px;
+            background: var(--panel-color);
+            border-right: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        /* 故事模式面板 */
+        #story-panel {
+            background: linear-gradient(135deg, #fff3cd, #f8f9fa);
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        #story-panel.active { display: block; }
+        .story-title { font-weight: bold; color: #856404; margin-bottom: 8px; }
+        .story-text { font-size: 13px; color: #666; line-height: 1.6; }
+        .story-progress { margin-top: 10px; background: #fff; border-radius: 10px; padding: 8px; }
+        .progress-bar { height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-color), var(--gold-color)); transition: width 0.5s; }
+
+        /* 挑戰模式面板 */
+        #challenge-panel {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            border: 2px solid var(--blue-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        #challenge-panel.active { display: block; }
+        .challenge-title { font-weight: bold; color: var(--blue-color); margin-bottom: 10px; }
+        .challenge-target { display: flex; align-items: center; gap: 15px; background: white; padding: 10px; border-radius: 8px; border: 2px dashed var(--blue-color); }
+        .challenge-energy { font-size: 12px; color: #666; margin-top: 8px; text-align: center; }
+
+        #quest-panel {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            border: 2px solid var(--blue-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .quest-title { font-weight: bold; color: var(--blue-color); margin-bottom: 10px; }
+        .quest-item {
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 4px solid var(--border-color);
+        }
+        .quest-item.completed { border-left-color: var(--success-color); opacity: 0.7; }
+        .quest-item.current { border-left-color: var(--accent-color); }
+        .quest-name { font-size: 13px; font-weight: bold; }
+        .quest-progress { font-size: 11px; color: #666; margin-top: 4px; }
+
+        #deco-section {
+            background: linear-gradient(135deg, #fff5f8, #f0f8ff);
+            border: 2px dashed var(--accent-color);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        #deco-section h3 { margin: 0 0 10px 0; font-size: 14px; color: var(--accent-color); }
+        .deco-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .deco-item {
+            width: 50px; height: 50px; background: white;
+            border: 2px solid var(--border-color); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; cursor: pointer; transition: 0.2s;
+        }
+        .deco-item:hover { transform: scale(1.15) rotate(5deg); border-color: var(--accent-color); }
+
+        .element-card {
+            display: flex; align-items: center;
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border: 2px solid var(--border-color); border-radius: 10px;
+            padding: 10px; margin-bottom: 8px; cursor: pointer; transition: 0.2s;
+        }
+        .element-card:hover { border-color: var(--accent-color); transform: translateX(5px); box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .element-card.locked { opacity: 0.5; pointer-events: none; filter: grayscale(1); }
+
+        .elem-box {
+            width: 50px; height: 50px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            border: 2px solid var(--border-color); border-radius: 8px;
+            margin-right: 12px; font-family: 'Courier New', monospace;
+            position: relative; background: white;
+        }
+        .elem-num { font-size: 9px; position: absolute; top: 2px; left: 4px; color: var(--text-secondary); font-weight: bold; }
+        .elem-sym { font-size: 22px; font-weight: bold; color: var(--text-primary); }
+        .elem-name { font-size: 12px; color: var(--text-secondary); margin-left: auto; }
+        .elem-formula { font-size: 10px; color: var(--accent-color); font-weight: bold; }
+
+        .category-title { color: var(--accent-color); font-size: 13px; margin-top: 15px; margin-bottom: 8px; font-weight: bold; }
+
+        .welcome-msg {
+            background: linear-gradient(135deg, #fff3cd, #f8f9fa);
+            border: 2px solid #ffc107; border-radius: 10px;
+            padding: 12px; margin-bottom: 15px; font-size: 13px; text-align: center;
+        }
+
+        #lab-desk {
+            flex: 1; position: relative;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .flask {
+            position: absolute; width: 70px; height: 95px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid var(--border-color);
+            border-radius: 12px 12px 35px 35px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            cursor: grab; box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 10; transition: transform 0.1s;
+        }
+        .flask::before {
+            content: ''; position: absolute; top: -14px;
+            width: 20px; height: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid var(--border-color);
+            border-bottom: none; border-radius: 5px 5px 0 0;
+        }
+        .flask:active { cursor: grabbing; transform: scale(1.15); z-index: 100; }
+
+        .flask-liquid {
+            position: absolute; bottom: 0; width: 100%; height: 55%;
+            border-radius: 0 0 30px 30px; opacity: 0.85; z-index: 1;
+        }
+        
+        .flask-label {
+            z-index: 2; text-align: center;
+            color: var(--text-primary); font-weight: bold;
+        }
+        .flask-sym { font-size: 28px; line-height: 1; }
+        .flask-num { font-size: 10px; color: var(--text-secondary); }
+        .flask-formula { font-size: 11px; color: var(--accent-color); margin-top: 2px; }
+
+        .decoration {
+            position: absolute; font-size: 45px;
+            cursor: grab; z-index: 5;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+        }
+        .decoration:active { cursor: grabbing; transform: scale(1.2); z-index: 100; }
+
+        .science-note {
+            position: absolute; bottom: 15px; left: 15px;
+            background: linear-gradient(135deg, #fff, #f0f8ff);
+            border: 2px solid var(--blue-color); border-radius: 12px;
+            padding: 12px 18px; font-size: 13px; max-width: 400px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 50;
+        }
+        .science-note strong { color: var(--accent-color); }
+        .science-note .formula { background: #e3f2fd; padding: 3px 8px; border-radius: 4px; font-family: monospace; color: var(--blue-color); }
+        .science-note .correct { color: var(--success-color); font-weight: bold; }
+        .science-note .wrong { color: var(--danger-color); font-weight: bold; }
+
+        .measurement-hint {
+            position: absolute;
+            background: linear-gradient(135deg, #fff3cd, #fff);
+            border: 2px solid #ffc107; border-radius: 10px;
+            padding: 10px 15px; font-size: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 60; animation: pulse-hint 1.5s infinite;
+        }
+        @keyframes pulse-hint {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .particle {
+            position: absolute; pointer-events: none; z-index: 200;
+            animation: particle-explode 1s forwards;
+        }
+        @keyframes particle-explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        .float-text {
+            position: absolute; font-weight: bold; font-size: 20px;
+            pointer-events: none; animation: floatUp 1s forwards;
+            z-index: 200; text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+        }
+        .float-text.fail { color: var(--danger-color); }
+        .float-text.success { color: var(--success-color); }
+        .float-text.coin { color: var(--gold-color); }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-60px); opacity: 0; }
+        }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; backdrop-filter: blur(3px);
+        }
+        .modal-overlay.hidden { display: none; }
+        
+        .modal {
+            background: white; border: 3px solid var(--accent-color);
+            padding: 30px; border-radius: 20px; text-align: center;
+            max-width: 700px; max-height: 80vh; overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modal-pop 0.3s;
+        }
+        @keyframes modal-pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal h2 { color: var(--accent-color); margin-top: 0; }
+        .btn {
+            background: linear-gradient(45deg, var(--accent-color), #ff85a2);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; cursor: pointer; font-size: 16px;
+            font-weight: bold; margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(233, 69, 96, 0.4);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn-secondary { background: #6c757d; }
+        .btn-success { background: linear-gradient(45deg, var(--success-color), #20c997); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+        .theme-card {
+            background: #f8f9fa; border: 3px solid var(--border-color);
+            border-radius: 12px; padding: 15px; cursor: pointer;
+            transition: 0.3s; text-align: center;
+        }
+        .theme-card:hover { transform: translateY(-5px); }
+        .theme-card.selected { border-color: var(--accent-color); box-shadow: 0 0 20px var(--accent-color); }
+        .theme-card.locked { opacity: 0.5; cursor: not-allowed; }
+        .theme-preview {
+            width: 80px; height: 80px; border-radius: 12px;
+            margin: 0 auto 10px; border: 3px solid rgba(0,0,0,0.1);
+        }
+        .theme-name { font-size: 14px; font-weight: bold; margin-bottom: 5px; }
+        .theme-price { font-size: 12px; color: #f39c12; }
+        .theme-owned { font-size: 12px; color: var(--success-color); }
+
+        .notebook-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 20px; max-height: 400px; overflow-y: auto; }
+        .notebook-item {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border: 2px solid var(--border-color); border-radius: 10px;
+            padding: 10px; text-align: center; transition: 0.3s;
+        }
+        .notebook-item.discovered { border-color: var(--success-color); background: linear-gradient(135deg, #d4edda, #fff); }
+        .notebook-item.locked { opacity: 0.4; filter: grayscale(1); }
+        .notebook-icon { font-size: 30px; margin-bottom: 5px; }
+        .notebook-name { font-size: 11px; font-weight: bold; }
+        .notebook-formula { font-size: 9px; color: #666; font-family: monospace; }
+
+        .achievement-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px; }
+        .achievement-item {
+            background: linear-gradient(135deg, #fff3cd, #fff);
+            border: 2px solid #ffc107; border-radius: 12px;
+            padding: 15px; text-align: center; transition: 0.3s;
+        }
+        .achievement-item.unlocked { background: linear-gradient(135deg, #ffd700, #fff); border-color: #f39c12; animation: achievement-glow 2s infinite; }
+        @keyframes achievement-glow {
+            0%, 100% { box-shadow: 0 0 10px #ffd700; }
+            50% { box-shadow: 0 0 20px #ffd700; }
+        }
+        .achievement-icon { font-size: 35px; margin-bottom: 5px; }
+        .achievement-name { font-size: 11px; font-weight: bold; }
+        .achievement-desc { font-size: 9px; color: #666; margin-top: 3px; }
+
+        .measurement-selector {
+            position: fixed; background: white;
+            border: 3px solid var(--blue-color); border-radius: 15px;
+            padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 300; display: none;
+        }
+        .measurement-selector.active { display: block; animation: modal-pop 0.3s; }
+        .measurement-title { font-weight: bold; color: var(--blue-color); margin-bottom: 15px; }
+        .measurement-buttons { display: flex; gap: 10px; justify-content: center; }
+        .measure-btn {
+            width: 50px; height: 50px;
+            border: 2px solid var(--border-color); border-radius: 10px;
+            background: white; font-size: 20px; font-weight: bold;
+            cursor: pointer; transition: 0.2s;
+        }
+        .measure-btn:hover { background: var(--blue-color); color: white; border-color: var(--blue-color); }
+
+        #upgrade-btn-fixed {
+            position: fixed; bottom: 20px; right: 20px;
+            background: linear-gradient(45deg, var(--purple-color), #a29bfe);
+            color: white; border: none; padding: 15px 25px;
+            border-radius: 30px; cursor: pointer; font-size: 16px;
+            font-weight: bold; box-shadow: 0 4px 20px rgba(155, 89, 182, 0.5);
+            z-index: 90; transition: 0.3s;
+        }
+        #upgrade-btn-fixed:hover { transform: scale(1.1); }
+        #upgrade-btn-fixed:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .toast {
+            position: fixed; bottom: 80px; right: 20px;
+            background: var(--success-color); color: white;
+            padding: 12px 20px; border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 500; animation: toast-in 0.3s;
+        }
+        @keyframes toast-in { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div id="header">
+        <div class="logo">🔬 小小科學家實驗室</div>
+        
+        <div class="nav-center">
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="switchMode('sandbox')">🧪 自由</button>
+                <button class="mode-btn" onclick="switchMode('story')">📖 故事</button>
+                <button class="mode-btn" onclick="switchMode('challenge')">🏆 挑戰</button>
+            </div>
+            <button class="nav-btn" onclick="openNotebook()">📓 筆記本</button>
+            <button class="nav-btn secondary" onclick="openAchievements()">🏅 成就</button>
+            <button class="nav-btn purple" onclick="openThemeModal()">🎨 換色</button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item coin">🪙 <span id="coin-display">500</span></div>
+            <div class="stat-item energy" id="energy-container" style="display:none;">⚡ <span id="energy-display">20</span></div>
+            <div class="stat-item level">⭐ <span id="level-display">1</span>級</div>
+        </div>
+    </div>
+
+    <div id="main-area">
+        <div id="sidebar">
+            <div class="welcome-msg">
+                👋 歡迎，小小科學家！<br>
+                <small style="color:#666">拖曳試管合成新物質，<strong>比例要正確</strong>哦！</small>
+            </div>
+
+            <!-- 故事模式面板 -->
+            <div id="story-panel">
+                <div class="story-title">📖 <span id="story-chapter">第 1 章</span></div>
+                <div class="story-text" id="story-text">院長需要你的幫助！植物枯萎了，請合成水來澆花...</div>
+                <div class="story-progress">
+                    <div style="font-size:11px; margin-bottom:5px;">進度</div>
+                    <div class="progress-bar"><div class="progress-fill" id="story-progress-bar" style="width: 0%"></div></div>
+                </div>
+            </div>
+
+            <!-- 挑戰模式面板 -->
+            <div id="challenge-panel">
+                <div class="challenge-title">🏆 當前挑戰</div>
+                <div class="challenge-target">
+                    <div style="text-align:right">
+                        <div style="font-size:12px; color:#666">目標</div>
+                        <div id="challenge-target-name" style="font-weight:bold; color:var(--accent-color)">H₂O</div>
+                    </div>
+                    <div class="elem-box" id="challenge-target-box" style="width:55px; height:55px; border-color:var(--accent-color);">
+                        <span class="elem-num" id="challenge-target-num">1</span>
+                        <span class="elem-sym" id="challenge-target-sym">H</span>
+                    </div>
+                </div>
+                <div class="challenge-energy">能量：<span id="challenge-energy">20</span> ⚡ | 獎勵：<span style="color:var(--gold-color)">500 🪙</span></div>
+            </div>
+
+            <div id="quest-panel">
+                <div class="quest-title">📋 今日任務</div>
+                <div id="quest-list"></div>
+            </div>
+
+            <div id="deco-section">
+                <h3>🪴 裝飾品 (免費！)</h3>
+                <div class="deco-grid">
+                    <div class="deco-item" onclick="placeDecoration('🌸')">🌸</div>
+                    <div class="deco-item" onclick="placeDecoration('🌺')">🌺</div>
+                    <div class="deco-item" onclick="placeDecoration('🌻')">🌻</div>
+                    <div class="deco-item" onclick="placeDecoration('🌷')">🌷</div>
+                    <div class="deco-item" onclick="placeDecoration('🪴')">🪴</div>
+                    <div class="deco-item" onclick="placeDecoration('🌵')">🌵</div>
+                    <div class="deco-item" onclick="placeDecoration('🍀')">🍀</div>
+                    <div class="deco-item" onclick="placeDecoration('🦋')">🦋</div>
+                </div>
+            </div>
+
+            <div style="font-size:12px; color:#666; margin-bottom:10px; text-align:center;">👆 點擊元素添加 (可選數量)</div>
+            
+            <div class="category-title">⚛️ 基礎元素</div>
+            <div id="list-level-1"></div>
+            <div class="category-title" id="title-level-2" style="display:none;">🧪 化合物</div>
+            <div id="list-level-2"></div>
+            <div class="category-title" id="title-level-3" style="display:none;">🌿 生物</div>
+            <div id="list-level-3"></div>
+        </div>
+
+        <div id="lab-desk">
+            <div class="science-note">
+                <strong>🔬 科學小知識：</strong><br>
+                <span class="correct">✅ 正確：CO₂ = 1C + 2O</span><br>
+                <span class="wrong">❌ 錯誤：1C + 3O 不會反應（氧太多）</span><br>
+                <small style="color:#666">化學反應需要<strong>正確比例</strong>！</small>
+            </div>
+        </div>
+    </div>
+
+    <button id="upgrade-btn-fixed" onclick="openUpgrade()">🔬 升級實驗室</button>
+
+    <div class="measurement-selector" id="measurement-selector">
+        <div class="measurement-title">選擇數量：</div>
+        <div class="measurement-buttons" id="measurement-buttons"></div>
+        <button class="btn btn-secondary" style="margin-top:15px;" onclick="closeMeasurement()">取消</button>
+    </div>
+
+    <div class="modal-overlay hidden" id="notebook-modal">
+        <div class="modal">
+            <h2>📓 實驗筆記本</h2>
+            <p style="color:#666">已發現 <span id="discovered-count" style="color:var(--success-color); font-weight:bold;">0</span> / <span id="total-count">0</span> 種物質</p>
+            <div class="notebook-grid" id="notebook-grid"></div>
+            <button class="btn btn-secondary" onclick="closeModal('notebook-modal')">關閉</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="achievement-modal">
+        <div class="modal">
+            <h2>🏅 成就徽章</h2>
+            <div class="achievement-grid" id="achievement-grid"></div>
+            <button class="btn btn-secondary" onclick="closeModal('achievement-modal')">關閉</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="theme-modal">
+        <div class="modal">
+            <h2>🎨 選擇實驗室顏色</h2>
+            <p style="color:#666">點擊卡片來解鎖或切換顏色</p>
+            <p style="color:#f39c12; font-size:14px;">💰 每個主題解鎖需 100 🪙 (深色和白色免費)</p>
+            <div class="theme-grid" id="theme-grid"></div>
+            <button class="btn btn-secondary" style="margin-top:25px;" onclick="closeModal('theme-modal')">關閉</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="upgrade-modal">
+        <div class="modal">
+            <h2>🔬 升級實驗室</h2>
+            <p id="upgrade-desc">解鎖更多元素和化合物！</p>
+            <p style="color:#f39c12; font-size:16px;">花費：<span id="upgrade-cost">100</span> 🪙</p>
+            <p style="color:#666; font-size:13px;">當前等級：<span id="current-level">1</span> / 4</p>
+            <button class="btn" id="confirm-upgrade-btn" onclick="confirmUpgrade()">確認升級</button>
+            <button class="btn btn-secondary" onclick="closeModal('upgrade-modal')">取消</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="congrats-modal">
+        <div class="modal">
+            <h2 style="color:var(--gold-color)">🎉 恭喜！</h2>
+            <p id="congrats-text" style="font-size:16px;"></p>
+            <p style="color:var(--gold-color); font-size:20px; font-weight:bold;" id="congrats-reward"></p>
+            <button class="btn btn-success" onclick="closeModal('congrats-modal')">太棒了！</button>
+        </div>
+    </div>
+
+    <script>
+        let state = {
+            coins: 500, level: 1, mode: 'sandbox',
+            storyChapter: 0, storyProgress: 0,
+            challengeIndex: 0, challengeEnergy: 20,
+            currentTheme: 'light', unlockedThemes: ['light', 'dark'],
+            discoveredElements: [], quests: [],
+            achievementProgress: {}, totalSyntheses: 0, decoCount: 0
+        };
+
+        const upgradeCosts = [0, 100, 300, 1000];
+        const themePrice = 100;
+
+        const themes = [
+            { id: 'light', name: '☀️ 明亮白', colors: ['#f8f9fa', '#ffffff'], icon: '☀️', free: true },
+            { id: 'dark', name: '🌙 深邃黑', colors: ['#1a1a2e', '#16213e'], icon: '🌙', free: true },
+            { id: 'pink', name: '🌸 粉紅', colors: ['#fff0f5', '#ffb6c1'], icon: '🌸', free: false },
+            { id: 'blue', name: '🌊 海洋藍', colors: ['#e3f2fd', '#90caf9'], icon: '🌊', free: false },
+            { id: 'green', name: '🌿 森林綠', colors: ['#e8f5e9', '#a5d6a7'], icon: '🌿', free: false },
+            { id: 'purple', name: '💜 夢幻紫', colors: ['#f3e5f5', '#ce93d8'], icon: '💜', free: false }
+        ];
+
+        const elements = {
+            'H':  { id: 1,  sym: 'H',  formula: 'H',  name: '氫',  color: '#ffffff', level: 1, desc: '最輕的元素', icon: '💨' },
+            'O':  { id: 8,  sym: 'O',  formula: 'O',  name: '氧',  color: '#ff6b6b', level: 1, desc: '呼吸需要', icon: '💨' },
+            'C':  { id: 6,  sym: 'C',  formula: 'C',  name: '碳',  color: '#4a4a4a', level: 1, desc: '生命基礎', icon: '⚫' },
+            'N':  { id: 7,  sym: 'N',  formula: 'N',  name: '氮',  color: '#97caef', level: 1, desc: '空氣最多', icon: '💨' },
+            'Na': { id: 11, sym: 'Na', formula: 'Na', name: '鈉', color: '#silver', level: 2, desc: '金屬元素', icon: '⚪' },
+            'Cl': { id: 17, sym: 'Cl', formula: 'Cl', name: '氯', color: '#ccff00', level: 2, desc: '綠色氣體', icon: '💨' },
+            'H2O':   { id: 10, sym: 'H₂O', formula: '2H+1O', name: '水',     color: '#4dabf7', level: 2, desc: '生命之源', icon: '💧' },
+            'CO2':   { id: 11, sym: 'CO₂', formula: '1C+2O', name: '二氧化碳', color: '#adb5bd', level: 2, desc: '呼出的氣體', icon: '💨' },
+            'CH4':   { id: 13, sym: 'CH₄', formula: '1C+4H', name: '甲烷',   color: '#e9ecef', level: 2, desc: '天然氣', icon: '🔥' },
+            'NaCl':  { id: 14, sym: 'NaCl', formula: '1Na+1Cl', name: '食鹽',  color: '#f8f9fa', level: 2, desc: '調味料', icon: '🧂' },
+            'O2':    { id: 9,  sym: 'O₂', formula: '2O', name: '氧氣', color: '#74c0fc', level: 2, desc: '呼吸用', icon: '💨' },
+            'C6H12O6': { id: 20, sym: 'C₆H₁₂O₆', formula: '6C+12H+6O', name: '葡萄糖', color: '#ffe066', level: 3, desc: '糖果成分', icon: '🍬' },
+            'DNA': { id: 21, sym: 'DNA', formula: '複雜', name: 'DNA', color: '#ff69b4', level: 3, desc: '生命密碼', icon: '🧬' }
+        };
+
+        const recipes = [
+            { inputs: {H:2, O:1}, output: 'H2O', reward: 20, note: '✅ 2 個氫 + 1 個氧 = 水' },
+            { inputs: {C:1, O:2}, output: 'CO2', reward: 20, note: '✅ 1 個碳 + 2 個氧 = 二氧化碳' },
+            { inputs: {C:1, H:4}, output: 'CH4', reward: 25, note: '✅ 1 個碳 + 4 個氫 = 甲烷' },
+            { inputs: {O:2}, output: 'O2', reward: 15, note: '✅ 2 個氧 = 氧氣' },
+            { inputs: {Na:1, Cl:1}, output: 'NaCl', reward: 25, note: '✅ 1 個鈉 + 1 個氯 = 食鹽' },
+            { inputs: {CO2:1, H2O:1}, output: 'C6H12O6', reward: 60, note: '✅ 光合作用！' }
+        ];
+
+        const storyChapters = [
+            { title: "第 1 章：枯萎的植物", text: "院長：「植物枯萎了！需要水來澆花，你能合成水嗎？」", target: 'H2O', targetCount: 3, reward: 300 },
+            { title: "第 2 章：廚房危機", text: "廚師：「爐火熄滅了！需要甲烷來點火！」", target: 'CH4', targetCount: 2, reward: 400 },
+            { title: "第 3 章：呼吸問題", text: "護士：「病房需要氧氣！請合成 O₂！」", target: 'O2', targetCount: 3, reward: 350 },
+            { title: "第 4 章：能量飲料", text: "運動員：「我需要葡萄糖補充能量！」", target: 'C6H12O6', targetCount: 1, reward: 600 }
+        ];
+
+        const challengeLevels = [
+            { target: 'H2O', energy: 15, reward: 300 },
+            { target: 'CO2', energy: 20, reward: 400 },
+            { target: 'CH4', energy: 25, reward: 500 },
+            { target: 'C6H12O6', energy: 35, reward: 800 }
+        ];
+
+        const questTemplates = [
+            { id: 'synthesize_water', name: '💧 第一次合成水', target: 'H2O', count: 1, reward: 50, type: 'synthesize' },
+            { id: 'synthesize_co2', name: '💨 合成二氧化碳', target: 'CO2', count: 1, reward: 50, type: 'synthesize' },
+            { id: 'synthesize_5', name: '🧪 實驗新手', count: 5, reward: 100, type: 'total' },
+            { id: 'decorate_lab', name: '🪴 裝飾大師', count: 3, reward: 80, type: 'deco' },
+            { id: 'discover_5', name: '📓 收藏家', count: 5, reward: 200, type: 'discover' }
+        ];
+
+        const achievements = [
+            { id: 'first_synthesis', name: '🎉 第一次成功', desc: '完成第一次合成', icon: '🎉', check: () => state.totalSyntheses >= 1 },
+            { id: 'water_master', name: '💧 水大師', desc: '合成 10 個水', icon: '💧', check: () => (state.achievementProgress['H2O'] || 0) >= 10 },
+            { id: 'notebook_half', name: '📓 半本筆記', desc: '發現 5 種物質', icon: '📓', check: () => state.discoveredElements.length >= 5 },
+            { id: 'rich_scientist', name: '💰 富科學家', desc: '擁有 1000 金幣', icon: '💰', check: () => state.coins >= 1000 },
+            { id: 'story_complete', name: '📖 故事通關', desc: '完成所有故事章節', icon: '📖', check: () => state.storyChapter >= storyChapters.length },
+            { id: 'decorator', name: '🪴 裝飾王', desc: '放置 10 個裝飾品', icon: '🪴', check: () => state.decoCount >= 10 },
+            { id: 'level_2', name: '⭐ 升級成功', desc: '實驗室升到 2 級', icon: '⭐', check: () => state.level >= 2 },
+            { id: 'theme_collector', name: '🎨 色彩大師', desc: '解鎖 3 個主題', icon: '🎨', check: () => state.unlockedThemes.length >= 3 }
+        ];
+
+        const desk = document.getElementById('lab-desk');
+        const coinDisplay = document.getElementById('coin-display');
+        const energyDisplay = document.getElementById('energy-display');
+        const energyContainer = document.getElementById('energy-container');
+        const levelDisplay = document.getElementById('level-display');
+        const storyPanel = document.getElementById('story-panel');
+        const challengePanel = document.getElementById('challenge-panel');
+        const questList = document.getElementById('quest-list');
+
+        function init() {
+            state.quests = questTemplates.map(q => ({...q, progress: 0, completed: false}));
+            achievements.forEach(a => { state.achievementProgress[a.id] = false; });
+            
+            ['H', 'O', 'C', 'N'].forEach(el => {
+                if (!state.discoveredElements.includes(el)) state.discoveredElements.push(el);
+            });
+            if (state.level >= 2) {
+                ['Na', 'Cl'].forEach(el => {
+                    if (!state.discoveredElements.includes(el)) state.discoveredElements.push(el);
+                });
+            }
+            
+            renderList(); renderQuests(); updateUI(); applyTheme(state.currentTheme);
+            spawnFlask('H', 100, 150); spawnFlask('H', 180, 150);
+            spawnFlask('O', 250, 150); spawnFlask('O', 320, 150);
+            spawnFlask('C', 150, 280);
+            
+            updateStoryPanel(); updateChallengePanel();
+            setTimeout(() => showToast('💡 CO₂ = 1C + 2O，比例要正確！'), 2000);
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast'; toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function applyTheme(id) { document.body.setAttribute('data-theme', id); state.currentTheme = id; }
+
+        function openThemeModal() {
+            const grid = document.getElementById('theme-grid'); grid.innerHTML = '';
+            themes.forEach(theme => {
+                const unlocked = state.unlockedThemes.includes(theme.id);
+                const selected = state.currentTheme === theme.id;
+                const card = document.createElement('div');
+                card.className = `theme-card ${selected ? 'selected' : ''} ${!unlocked ? 'locked' : ''}`;
+                card.innerHTML = `
+                    <div class="theme-preview" style="background:linear-gradient(135deg,${theme.colors[0]},${theme.colors[1]})"></div>
+                    <div class="theme-name">${theme.icon} ${theme.name}</div>
+                    ${unlocked ? '<div class="theme-owned">✓ 已擁有</div>' : `<div class="theme-price">${theme.free ? '免費' : themePrice+' 🪙'}</div>`}
+                `;
+                card.onclick = () => selectTheme(theme.id, unlocked, theme.free);
+                grid.appendChild(card);
+            });
+            document.getElementById('theme-modal').classList.remove('hidden');
+        }
+
+        function selectTheme(id, unlocked, free) {
+            if (unlocked) { applyTheme(id); openThemeModal(); showToast('🎨 已切換主題'); return; }
+            if (free || state.coins >= themePrice) {
+                if (!free) { state.coins -= themePrice; showToast('🎨 解鎖主題！'); }
+                state.unlockedThemes.push(id); applyTheme(id); updateUI(); openThemeModal(); checkAchievements();
+            } else { alert('❌ 金幣不足！'); }
+        }
+
+        function updateStoryPanel() {
+            if (state.mode !== 'story') { storyPanel.classList.remove('active'); return; }
+            storyPanel.classList.add('active');
+            if (state.storyChapter < storyChapters.length) {
+                const ch = storyChapters[state.storyChapter];
+                document.getElementById('story-chapter').innerText = ch.title;
+                document.getElementById('story-text').innerText = ch.text;
+                document.getElementById('story-progress-bar').style.width = ((state.storyProgress / ch.targetCount) * 100) + '%';
+            } else {
+                document.getElementById('story-chapter').innerText = '🎉 故事通關！';
+                document.getElementById('story-text').innerText = '你完成了所有章節！';
+                document.getElementById('story-progress-bar').style.width = '100%';
+            }
+        }
+
+        function updateChallengePanel() {
+            if (state.mode !== 'challenge') { challengePanel.classList.remove('active'); return; }
+            challengePanel.classList.add('active');
+            if (state.challengeIndex < challengeLevels.length) {
+                const ch = challengeLevels[state.challengeIndex];
+                const el = elements[ch.target];
+                document.getElementById('challenge-target-name').innerText = el.name;
+                document.getElementById('challenge-target-sym').innerText = el.sym;
+                document.getElementById('challenge-target-num').innerText = el.id;
+                document.getElementById('challenge-energy').innerText = state.challengeEnergy;
+            } else {
+                document.getElementById('challenge-target-name').innerText = '🏆 通關！';
+                document.getElementById('challenge-energy').innerText = '0';
+            }
+        }
+
+        function renderQuests() {
+            questList.innerHTML = '';
+            state.quests.forEach(q => {
+                const div = document.createElement('div');
+                div.className = `quest-item ${q.completed ? 'completed' : 'current'}`;
+                div.innerHTML = `<div class="quest-name">${q.completed ? '✅' : '📋'} ${q.name}</div><div class="quest-progress">${q.progress}/${q.count}</div>`;
+                questList.appendChild(div);
+            });
+        }
+
+        function updateQuestProgress(type, value) {
+            state.quests.forEach(q => {
+                if (q.completed) return;
+                let update = false;
+                if (type === 'synthesize' && q.target === value) update = true;
+                if (type === 'total' && q.type === 'total') update = true;
+                if (type === 'deco' && q.type === 'deco') update = true;
+                if (type === 'discover' && q.type === 'discover') update = true;
+                if (update) {
+                    q.progress++;
+                    if (q.progress >= q.count) {
+                        q.completed = true; state.coins += q.reward;
+                        showCongrats(`任務完成：${q.name}`, `+${q.reward} 🪙`);
+                        createParticles(window.innerWidth/2, window.innerHeight/2, 30);
+                    }
+                }
+            });
+            renderQuests(); updateUI();
+        }
+
+        function openAchievements() {
+            const grid = document.getElementById('achievement-grid'); grid.innerHTML = '';
+            checkAchievements();
+            achievements.forEach(a => {
+                const div = document.createElement('div');
+                div.className = `achievement-item ${state.achievementProgress[a.id] ? 'unlocked' : ''}`;
+                div.innerHTML = `<div class="achievement-icon">${a.icon}</div><div class="achievement-name">${a.name}</div><div class="achievement-desc">${a.desc}</div>`;
+                grid.appendChild(div);
+            });
+            document.getElementById('achievement-modal').classList.remove('hidden');
+        }
+
+        function checkAchievements() {
+            let newUnlock = false;
+            achievements.forEach(a => {
+                if (state.achievementProgress[a.id]) return;
+                if (a.check && a.check()) {
+                    state.achievementProgress[a.id] = true; newUnlock = true;
+                    showToast(`🏅 成就解鎖：${a.name}！`);
+                }
+            });
+            if (newUnlock) createParticles(window.innerWidth/2, window.innerHeight/2, 50);
+        }
+
+        function openNotebook() {
+            const grid = document.getElementById('notebook-grid'); grid.innerHTML = '';
+            Object.keys(elements).forEach(key => {
+                const el = elements[key];
+                const disc = state.discoveredElements.includes(key);
+                const div = document.createElement('div');
+                div.className = `notebook-item ${disc ? 'discovered' : 'locked'}`;
+                div.innerHTML = `<div class="notebook-icon">${disc ? el.icon : '❓'}</div><div class="notebook-name">${disc ? el.name : '？？？'}</div><div class="notebook-formula">${disc ? el.formula : '???'}</div>`;
+                grid.appendChild(div);
+            });
+            document.getElementById('discovered-count').innerText = state.discoveredElements.length;
+            document.getElementById('total-count').innerText = Object.keys(elements).length;
+            document.getElementById('notebook-modal').classList.remove('hidden');
+        }
+
+        function placeDecoration(emoji) {
+            const deco = document.createElement('div');
+            deco.className = 'decoration'; deco.innerText = emoji;
+            deco.style.left = (Math.random() * (desk.clientWidth - 50)) + 'px';
+            deco.style.top = (Math.random() * (desk.clientHeight - 50)) + 'px';
+            let offsetX, offsetY;
+            deco.addEventListener('mousedown', function(e) {
+                const rect = deco.getBoundingClientRect();
+                offsetX = e.clientX - rect.left; offsetY = e.clientY - rect.top;
+                function onMove(e) {
+                    const r = desk.getBoundingClientRect();
+                    deco.style.left = (e.clientX - r.left - offsetX) + 'px';
+                    deco.style.top = (e.clientY - r.top - offsetY) + 'px';
+                }
+                function onUp() { document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp); }
+                document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp);
+            });
+            deco.addEventListener('dblclick', () => deco.remove());
+            desk.appendChild(deco); state.decoCount++;
+            showToast('🪴 放置裝飾！'); updateQuestProgress('deco', 1); checkAchievements();
+        }
+
+        function switchMode(mode) {
+            state.mode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            desk.querySelectorAll('.flask, .decoration, .measurement-hint').forEach(e => e.remove());
+            
+            if (mode === 'sandbox') {
+                storyPanel.classList.remove('active');
+                challengePanel.classList.remove('active');
+                energyContainer.style.display = 'none';
+                spawnFlask('H', 100, 150); spawnFlask('H', 180, 150);
+                spawnFlask('O', 250, 150); spawnFlask('O', 320, 150);
+                spawnFlask('C', 150, 280);
+            } else if (mode === 'story') {
+                challengePanel.classList.remove('active');
+                energyContainer.style.display = 'none';
+                updateStoryPanel();
+                spawnFlask('H', 100, 150); spawnFlask('H', 180, 150);
+                spawnFlask('O', 250, 150);
+            } else if (mode === 'challenge') {
+                storyPanel.classList.remove('active');
+                energyContainer.style.display = 'flex';
+                state.challengeEnergy = challengeLevels[state.challengeIndex]?.energy || 20;
+                updateChallengePanel();
+                spawnFlask('H', 100, 150); spawnFlask('H', 180, 150);
+                spawnFlask('O', 250, 150); spawnFlask('C', 150, 280);
+            }
+            updateUI();
+        }
+
+        let selectedElement = null;
+
+        function renderList() {
+            ['list-level-1', 'list-level-2', 'list-level-3'].forEach((listId, idx) => {
+                const list = document.getElementById(listId);
+                const title = document.getElementById(listId.replace('list', 'title'));
+                list.innerHTML = '';
+                Object.keys(elements).forEach(key => {
+                    const el = elements[key];
+                    if (el.level !== idx + 1 || el.level > state.level) return;
+                    const div = document.createElement('div');
+                    div.className = 'element-card';
+                    div.innerHTML = `<div class="elem-box" style="border-color:${el.color}"><span class="elem-num">${el.id}</span><span class="elem-sym">${el.sym}</span></div><div style="flex:1"><div style="font-weight:bold;font-size:14px">${el.name}</div><div style="font-size:11px;color:#666">${el.desc}</div><div class="elem-formula">${el.formula}</div></div>`;
+                    div.onclick = () => openMeasurement(key);
+                    list.appendChild(div);
+                });
+                if (title && state.level >= idx + 1) title.style.display = 'block';
+            });
+        }
+
+        function openMeasurement(key) {
+            selectedElement = key;
+            const selector = document.getElementById('measurement-selector');
+            const buttons = document.getElementById('measurement-buttons');
+            buttons.innerHTML = '';
+            const max = key === 'H' ? 4 : key === 'O' ? 4 : 2;
+            for (let i = 1; i <= max; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'measure-btn'; btn.innerText = i;
+                btn.onclick = () => { for (let j = 0; j < i; j++) setTimeout(() => spawnFlask(key), j * 100); closeMeasurement(); };
+                buttons.appendChild(btn);
+            }
+            selector.classList.add('active');
+        }
+
+        function closeMeasurement() { document.getElementById('measurement-selector').classList.remove('active'); selectedElement = null; }
+
+        function spawnFlask(key, x = null, y = null) {
+            const el = elements[key];
+            const flask = document.createElement('div');
+            flask.className = 'flask'; flask.dataset.key = key;
+            if (x === null) { x = Math.random() * (desk.clientWidth - 80); y = Math.random() * (desk.clientHeight - 150); }
+            flask.style.left = x + 'px'; flask.style.top = y + 'px';
+            flask.innerHTML = `<div class="flask-liquid" style="background:${el.color}"></div><div class="flask-label"><div class="flask-sym">${el.sym}</div><div class="flask-num">#${el.id}</div><div class="flask-formula">${el.formula}</div></div>`;
+            flask.addEventListener('mousedown', startDrag);
+            desk.appendChild(flask);
+        }
+
+        let dragItem = null, offsetX, offsetY;
+        function startDrag(e) {
+            dragItem = this;
+            const rect = dragItem.getBoundingClientRect();
+            const deskRect = desk.getBoundingClientRect();
+            offsetX = e.clientX - rect.left; offsetY = e.clientY - rect.top;
+            document.addEventListener('mousemove', onDrag); document.addEventListener('mouseup', endDrag);
+        }
+        function onDrag(e) {
+            if (!dragItem) return;
+            const r = desk.getBoundingClientRect();
+            let x = e.clientX - r.left - offsetX;
+            let y = e.clientY - r.top - offsetY;
+            x = Math.max(0, Math.min(x, r.width - 70));
+            y = Math.max(0, Math.min(y, r.height - 95));
+            dragItem.style.left = x + 'px'; dragItem.style.top = y + 'px';
+        }
+        function endDrag() {
+            document.removeEventListener('mousemove', onDrag); document.removeEventListener('mouseup', endDrag);
+            if (dragItem) { checkReaction(dragItem); dragItem = null; }
+        }
+
+        function checkReaction(item1) {
+            const flasks = document.querySelectorAll('.flask');
+            const r1 = item1.getBoundingClientRect();
+            const collided = [item1];
+            for (let item2 of flasks) {
+                if (item1 === item2) continue;
+                const r2 = item2.getBoundingClientRect();
+                if (!(r1.right < r2.left || r1.left > r2.right || r1.bottom < r2.top || r1.top > r2.bottom)) collided.push(item2);
+            }
+            if (collided.length > 1) attemptReaction(collided);
+        }
+
+        function attemptReaction(flasks) {
+            const counts = {};
+            flasks.forEach(f => { const k = f.dataset.key; counts[k] = (counts[k] || 0) + 1; });
+            
+            let matched = null, exact = false;
+            for (let recipe of recipes) {
+                let ok = true, totalNeed = 0, totalHave = 0;
+                for (let [elem, need] of Object.entries(recipe.inputs)) {
+                    const have = counts[elem] || 0;
+                    totalNeed += need; totalHave += have;
+                    if (have < need) { ok = false; break; }
+                }
+                if (ok) {
+                    const recipeElems = Object.keys(recipe.inputs);
+                    const haveElems = Object.keys(counts);
+                    let extra = false;
+                    for (let e of haveElems) {
+                        if (recipeElems.includes(e)) { if (counts[e] > recipe.inputs[e]) { extra = true; break; } }
+                        else { extra = true; break; }
+                    }
+                    if (!extra && totalNeed === totalHave) { exact = true; matched = recipe; break; }
+                }
+            }
+            
+            if (matched && exact) {
+                const out = matched.output, reward = matched.reward;
+                const cx = flasks.reduce((s, f) => s + parseFloat(f.style.left), 0) / flasks.length;
+                const cy = flasks.reduce((s, f) => s + parseFloat(f.style.top), 0) / flasks.length;
+                flasks.forEach(f => f.remove());
+                showHint(cx, cy, matched);
+                setTimeout(() => {
+                    spawnFlask(out, cx - 35, cy - 47);
+                    createParticles(cx, cy, 40);
+                    showFloatText(`+${reward} 🪙`, cx, cy, 'coin');
+                    state.coins += reward; state.totalSyntheses++;
+                    if (!state.discoveredElements.includes(out)) {
+                        state.discoveredElements.push(out);
+                        showFloatText('📓 新發現！', cx, cy - 30, 'success');
+                        updateQuestProgress('discover', out);
+                    }
+                    state.achievementProgress[out] = (state.achievementProgress[out] || 0) + 1;
+                    updateUI(); updateQuestProgress('synthesize', out); updateQuestProgress('total', 1);
+                    checkAchievements(); updateStoryProgress(out); updateChallengeProgress(out);
+                }, 500);
+            } else {
+                showFailHint(flasks, counts);
+                flasks.forEach(f => { f.style.transform = "translateX(5px)"; setTimeout(() => f.style.transform = "translateX(0)", 100); });
+            }
+        }
+
+        function showHint(x, y, recipe) {
+            const h = document.createElement('div'); h.className = 'measurement-hint';
+            h.innerHTML = `✅ ${recipe.note}`;
+            h.style.left = (x - 50) + 'px'; h.style.top = (y - 80) + 'px';
+            desk.appendChild(h); setTimeout(() => h.remove(), 2000);
+        }
+
+        function showFailHint(flasks, counts) {
+            const cx = flasks.reduce((s, f) => s + parseFloat(f.style.left), 0) / flasks.length;
+            const cy = flasks.reduce((s, f) => s + parseFloat(f.style.top), 0) / flasks.length;
+            let extra = null, missing = null;
+            for (let recipe of recipes) {
+                for (let [elem, need] of Object.entries(recipe.inputs)) {
+                    const have = counts[elem] || 0;
+                    if (have > need) extra = { elem, need, have, extra: have - need };
+                    if (have < need && have > 0) missing = { elem, need, have };
+                }
+            }
+            const h = document.createElement('div'); h.className = 'measurement-hint';
+            h.style.border = '2px solid #dc3545'; h.style.background = 'linear-gradient(135deg, #f8d7da, #fff)';
+            if (extra) h.innerHTML = `❌ ${extra.elem} 太多了！<br>需要 ${extra.need} 個，你有 ${extra.have} 個`;
+            else if (missing) h.innerHTML = `❌ 還需要 ${missing.need - missing.have} 個 ${missing.elem}`;
+            else h.innerHTML = `❌ 比例不對`;
+            h.style.left = (cx - 100) + 'px'; h.style.top = (cy - 80) + 'px';
+            desk.appendChild(h); setTimeout(() => h.remove(), 3000);
+            showFloatText('❌ 比例不對', cx, cy, 'fail');
+        }
+
+        function updateStoryProgress(out) {
+            if (state.mode !== 'story' || state.storyChapter >= storyChapters.length) return;
+            const ch = storyChapters[state.storyChapter];
+            if (out === ch.target) {
+                state.storyProgress++; updateStoryPanel();
+                if (state.storyProgress >= ch.targetCount) {
+                    state.coins += ch.reward;
+                    showCongrats(`📖 ${ch.title} 完成！`, `+${ch.reward} 🪙`);
+                    createParticles(window.innerWidth/2, window.innerHeight/2, 60);
+                    state.storyChapter++; state.storyProgress = 0;
+                    updateStoryPanel(); checkAchievements();
+                    setTimeout(() => {
+                        desk.querySelectorAll('.flask').forEach(f => f.remove());
+                        if (state.storyChapter < storyChapters.length) {
+                            spawnFlask('H', 100, 150); spawnFlask('H', 180, 150); spawnFlask('O', 250, 150);
+                        }
+                    }, 2000);
+                }
+            }
+        }
+
+        function updateChallengeProgress(out) {
+            if (state.mode !== 'challenge' || state.challengeIndex >= challengeLevels.length) return;
+            const ch = challengeLevels[state.challengeIndex];
+            if (out === ch.target) {
+                state.coins += ch.reward;
+                showCongrats(`🏆 挑戰完成！`, `+${ch.reward} 🪙`);
+                createParticles(window.innerWidth/2, window.innerHeight/2, 60);
+                state.challengeIndex++;
+                if (state.challengeIndex < challengeLevels.length) {
+                    state.challengeEnergy = challengeLevels[state.challengeIndex].energy;
+                    setTimeout(() => {
+                        desk.querySelectorAll('.flask').forEach(f => f.remove());
+                        spawnFlask('H', 100, 150); spawnFlask('H', 180, 150);
+                        spawnFlask('O', 250, 150); spawnFlask('C', 150, 280);
+                        updateChallengePanel();
+                    }, 2000);
+                } else {
+                    showToast('🏆 所有挑戰完成！');
+                }
+                updateChallengePanel(); checkAchievements();
+            }
+        }
+
+        function createParticles(x, y, count = 20) {
+            const colors = ['#ff6b9d', '#4dabf7', '#ffc107', '#28a745', '#9b59b6'];
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div'); p.className = 'particle';
+                p.style.left = x + 'px'; p.style.top = y + 'px';
+                p.style.width = p.style.height = (Math.random() * 10 + 5) + 'px';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.borderRadius = '50%';
+                const angle = (Math.random() * 360) * (Math.PI / 180);
+                const dist = Math.random() * 150 + 50;
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                desk.appendChild(p); setTimeout(() => p.remove(), 1000);
+            }
+        }
+
+        function showFloatText(text, x, y, type = 'success') {
+            const el = document.createElement('div');
+            el.className = 'float-text ' + type; el.innerText = text;
+            el.style.left = x + 'px'; el.style.top = y + 'px';
+            desk.appendChild(el); setTimeout(() => el.remove(), 1000);
+        }
+
+        function showCongrats(title, reward) {
+            document.getElementById('congrats-text').innerText = title;
+            document.getElementById('congrats-reward').innerText = reward;
+            document.getElementById('congrats-modal').classList.remove('hidden');
+        }
+
+        function updateUI() {
+            coinDisplay.innerText = state.coins;
+            levelDisplay.innerText = state.level;
+            if (state.mode === 'challenge') {
+                energyContainer.style.display = 'flex';
+                energyDisplay.innerText = state.challengeEnergy;
+            } else {
+                energyContainer.style.display = 'none';
+            }
+            const btn = document.getElementById('upgrade-btn-fixed');
+            const next = upgradeCosts[state.level + 1];
+            if (next) { btn.disabled = state.coins < next; btn.innerText = `🔬 升級 (${next}🪙)`; }
+            else { btn.disabled = true; btn.innerText = '🔬 已滿級'; }
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function openUpgrade() {
+            const next = upgradeCosts[state.level + 1];
+            if (!next) { showToast('🎉 已經滿級了！'); return; }
+            document.getElementById('upgrade-cost').innerText = next;
+            document.getElementById('current-level').innerText = state.level;
+            document.getElementById('confirm-upgrade-btn').disabled = state.coins < next;
+            document.getElementById('upgrade-modal').classList.remove('hidden');
+        }
+
+        function confirmUpgrade() {
+            const next = upgradeCosts[state.level + 1];
+            if (!next) { showToast('🎉 已經滿級了！'); return; }
+            if (state.coins >= next) {
+                state.coins -= next; state.level++;
+                if (state.level >= 2) { ['Na', 'Cl'].forEach(el => { if (!state.discoveredElements.includes(el)) state.discoveredElements.push(el); }); }
+                renderList(); updateUI(); closeModal('upgrade-modal');
+                showCongrats('🔬 升級成功！', `解鎖 Level ${state.level} 元素`);
+                createParticles(window.innerWidth/2, window.innerHeight/2, 50); checkAchievements();
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
